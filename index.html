@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidencia: GA11-220501098-AA2-EV01 - Informe de Evaluación de Calidad</title>
+  <!-- Chosen Palette: SENA Institucional -->
+  <!-- Application Structure Plan: Se reutiliza la estructura de "landing page" (SPA) de las evidencias anteriores (AA1-EV02, AA1-EV03). Se añaden nuevas secciones específicas para esta evidencia: "Recursos de Evaluación" (para la lista de 7 puntos) y "Resultados de Pruebas" (para resumir el plan de pruebas diligenciado). Se modifica la bitácora para enfocarla en "Lecciones Aprendidas". -->
+  <!-- Visualization & Content Choices:
+      - Portada, Navegación, Introducción, Conclusiones: Ídem evidencias anteriores, con textos adaptados a la EV01.
+      - Recursos de Evaluación: Sección nueva que utiliza un layout de "tarjetas" (instrument-card) para presentar de forma clara los 7 puntos requeridos (Equipo, Métricas, Criterios, etc.). Goal: Informar (Contexto de la prueba).
+      - Resultados de Pruebas: Utiliza una tabla HTML/Tailwind profesional (similar a la de EV03) para resumir los resultados de los Casos de Prueba (CPs) ejecutados. Goal: Informar (Resultados de la prueba).
+      - Bitácora de Lecciones Aprendidas: Utiliza "cards" para listar las lecciones aprendidas durante el desarrollo y las pruebas del proyecto, incluyendo placeholders para imágenes. Goal: Informar (Reflexión).
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <!-- Carga de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Carga de Fuente (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-dark: #00304D;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f6f8;
+    }
+    .nav-link.active {
+      background-color: var(--sena-green);
+      color: white;
+      font-weight: 600;
+    }
+    /* Estilo para las tarjetas de recursos e informe */
+    .instrument-card {
+      background-color: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      border-left: 4px solid var(--sena-green);
+    }
+    .instrument-card h3 {
+      color: var(--sena-dark);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    /* Estilo para las tarjetas de bitácora */
+    .bitacora-card {
+      background-color: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      border-left: 4px solid #6b7280; /* Borde gris para bitácora */
+    }
+    .bitacora-card h3 {
+      color: var(--sena-dark);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .bitacora-card .tag {
+      display: inline-block;
+      background-color: #e0e7ff;
+      color: #3730a3;
+      border-radius: 9999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    section {
+      padding-top: 5rem;
+      padding-bottom: 2rem;
+    }
+    /* Estilos para lista con "chulos" verdes */
+    .card-list li {
+      position: relative;
+      padding-left: 1.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .card-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--sena-green);
+      font-weight: bold;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+<!-- Barra de Navegación Fija -->
+<nav class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+  <div class="main-container flex justify-between items-center h-16">
+    <div class="flex items-center space-x-2">
+      <span class="w-10 h-10 bg-[--sena-green] rounded-full flex items-center justify-center text-white font-bold text-sm">S</span>
+      <span class="font-bold text-lg text-[--sena-dark]">Informe de Calidad (EV01)</span>
+    </div>
+    <div class="hidden md:flex space-x-1">
+      <a href="#inicio" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Inicio</a>
+      <a href="#introduccion" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Introducción</a>
+      <a href="#recursos" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Recursos</a>
+      <a href="#resultados" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Resultados</a>
+      <a href="#bitacora" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Bitácora</a>
+      <a href="#conclusiones" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Conclusiones</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido Principal -->
+<main class="main-container">
+
+  <!-- Sección 1: Portada (Inicio) -->
+  <section id="inicio" class="min-h-screen flex items-center justify-center text-center">
+    <div class="w-full">
+      <div class="bg-white p-8 rounded-lg shadow-xl">
+        <span class="text-sm font-semibold text-[--sena-green] tracking-widest uppercase">Evidencia de Desempeño</span>
+        <h1 class="text-3xl md:text-5xl font-bold text-[--sena-dark] mt-4 mb-2">GA11-220501098-AA2-EV01</h1>
+        <p class="text-xl md:text-2xl text-gray-600 mb-8">Creación de informe con los resultados del comportamiento del software</p>
+
+        <div class="text-left w-full max-w-md mx-auto space-y-2 text-gray-700">
+          <p><strong>Aprendiz:</strong> sebastian sanchez ortiz</p>
+          <p><strong>Instructor:</strong> julian loaiza</p>
+          <p><strong>Programa:</strong> Análisis y Desarrollo de Software (ADSO)</p>
+          <p><strong>Centro:</strong> Centro de Tecnología de la Manufactura Avanzada</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2: Introducción -->
+  <section id="introduccion">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Introducción</h2>
+    <div class="bg-white p-6 rounded-lg shadow space-y-4 text-lg text-gray-700 leading-relaxed">
+      <p>El aseguramiento de la calidad del software (SQA) es un proceso integral que garantiza que el producto final cumpla con los estándares definidos y las expectativas del cliente. Este documento presenta el **Informe de Resultados** de la evaluación de calidad realizada al proyecto "SistemaFacturacionPQRS1", como culminación de la actividad de aprendizaje GA11-220501098-AA2.</p>
+      <p>Basándonos en los instrumentos diseñados en la EV02 y diligenciados en la EV03 de la actividad anterior, este informe resume el comportamiento del software. Se detallan los recursos utilizados para la evaluación, los resultados obtenidos de la ejecución de pruebas funcionales y el análisis de métricas de calidad. Finalmente, se incluye una bitácora de procesos y lecciones aprendidas durante el ciclo de desarrollo y pruebas, consolidando el conocimiento adquirido y las buenas prácticas seleccionadas.</p>
+    </div>
+  </section>
+
+  <!-- Sección 3: Resumen de Recursos de Evaluación -->
+  <section id="recursos">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Resumen de Recursos de Evaluación</h2>
+    <p class="text-lg text-gray-700 mb-8">Para llevar a cabo la evaluación de calidad del software se definieron y utilizaron los siguientes recursos:</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Equipo Evaluador -->
+      <div class="instrument-card">
+        <h3>👥 Equipo Evaluador</h3>
+        <ul class="card-list">
+          <li>**Aprendiz:** Sebastián Sánchez Ortiz</li>
+          <li>**Rol:** Desarrollador Full-Stack y Analista de Calidad (QA).</li>
+          <li>**Responsabilidad:** Diseño de instrumentos, ejecución de pruebas y refactorización.</li>
+        </ul>
+      </div>
+      <!-- Métricas Utilizadas -->
+      <div class="instrument-card">
+        <h3>📊 Métricas Utilizadas</h3>
+        <p class="text-sm text-gray-600 mb-4">Referenciadas en el Instrumento 2 (EV03):</p>
+        <ul class="card-list">
+          <li>Cobertura de Pruebas (JaCoCo)</li>
+          <li>Complejidad Ciclomática (SonarQube)</li>
+          <li>Code Smells / Bugs (SonarQube)</li>
+          <li>Duplicación de Código (SonarQube)</li>
+          <li>Tasa de Éxito de Pruebas Funcionales (Manual)</li>
+        </ul>
+      </div>
+      <!-- Criterios de Aprobación -->
+      <div class="instrument-card">
+        <h3>🎯 Criterios de Aprobación</h3>
+        <ul class="card-list">
+          <li>**Funcionalidad:** 100% de los casos de prueba críticos (CP) ejecutados deben ser "OK (Exitoso)".</li>
+          <li>**Calidad de Código (Backend):** 0 Bugs Críticos o Bloqueantes reportados por SonarQube.</li>
+          <li>**Calidad de Código (Frontend):** 0 errores de compilación o *linting* críticos (ESLint).</li>
+          <li>**Rendimiento:** Tiempos de respuesta de API (CRUD) < 1 segundo en entorno local.</li>
+        </ul>
+      </div>
+      <!-- Ponderación y Fidelidad -->
+      <div class="instrument-card">
+        <h3>⚖️ Ponderación y Fidelidad</h3>
+        <ul class="card-list">
+          <li>**Ponderación:** Funcionalidad (50%), Calidad de Código (30%), Usabilidad (20%).</li>
+          <li>**Fidelidad de Medición (Confianza):**</li>
+          <li>**Alta:** Métricas de código (SonarQube) y cobertura (JaCoCo) al ser automatizadas.</li>
+          <li>**Media:** Pruebas funcionales manuales, sujetas a la rigurosidad del tester (en este caso, el desarrollador).</li>
+        </ul>
+      </div>
+      <!-- Recursos de Infraestructura -->
+      <div class="instrument-card">
+        <h3>💻 Recursos de Infraestructura</h3>
+        <ul class="card-list">
+          <li>**Hardware:** Estación de trabajo (Windows 11, JDK 17).</li>
+          <li>**Software:** IntelliJ IDEA (Backend), VS Code (Frontend).</li>
+          <li>**Servicios:** Servidor MySQL 8.0, Node.js (para React).</li>
+          <li>**Herramientas de Prueba:** Postman (Pruebas de API), Consola de Navegador (Debug Frontend).</li>
+          <li>**Despliegue:** Docker Desktop (para validación de contenedores).</li>
+        </ul>
+      </div>
+      <!-- Tipos de Pruebas Realizadas -->
+      <div class="instrument-card">
+        <h3>🧪 Tipos de Pruebas Realizadas</h3>
+        <ul class="card-list">
+          <li>**Pruebas Estáticas:** Revisión de código (Checklists EV03) y análisis con SonarQube (simulado).</li>
+          <li>**Pruebas Funcionales:** Ejecución manual de casos de prueba (Plan de Pruebas EV03).</li>
+          <li>**Pruebas de API:** Verificación de endpoints (POST, GET, PUT, DELETE) usando Postman.</li>
+          <li>**Pruebas de Usabilidad:** Revisión de la interfaz (MUI) y flujos de usuario en el frontend.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 4: Resultados de Pruebas -->
+  <section id="resultados">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Informe de Resultados del Comportamiento</h2>
+    <p class="text-lg text-gray-700 mb-8">Se ejecutaron los casos de prueba definidos en el Instrumento 4 (Plan de Pruebas). Los resultados demuestran el correcto funcionamiento del software tras la refactorización y la aplicación de buenas prácticas.</p>
+
+    <div class="instrument-card bg-white">
+      <h3>🧪 Resumen de Ejecución del Plan de Pruebas</h3>
+      <div class="overflow-x-auto rounded-lg border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-100">
+          <tr>
+            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">ID</th>
+            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Módulo</th>
+            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Prueba Realizada</th>
+            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Resultado Esperado</th>
+            <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Resultado Obtenido</th>
+          </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-4 text-sm font-medium text-gray-900">CP-001</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Autenticación</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Login con credenciales incorrectas.</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Mostrar error "Credenciales inválidas".</td>
+            <td class="px-4 py-4 text-sm">
+                                    <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                        OK (Exitoso)
+                                    </span>
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-4 text-sm font-medium text-gray-900">CP-002</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Clientes</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Crear nuevo cliente con datos válidos.</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Cliente se crea y redirige a la lista.</td>
+            <td class="px-4 py-4 text-sm">
+                                     <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                        OK (Exitoso)
+                                    </span>
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-4 text-sm font-medium text-gray-900">CP-003</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Usuarios (API)</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Crear usuario con email duplicado (vía API).</td>
+            <td class="px-4 py-4 text-sm text-gray-700">API devuelve HTTP 400 y mensaje de error.</td>
+            <td class="px-4 py-4 text-sm">
+                                     <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                        OK (Exitoso)
+                                    </span>
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-4 text-sm font-medium text-gray-900">CP-004</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Clientes (Frontend)</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Acceder al formulario de Clientes sin token JWT (sesión expirada).</td>
+            <td class="px-4 py-4 text-sm text-gray-700">Frontend debe redirigir a /login y mostrar error.</td>
+            <td class="px-4 py-4 text-sm">
+                                     <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                        OK (Exitoso)
+                                    </span>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm font-semibold text-gray-800 mt-4">Veredicto: El software cumple con los criterios de aprobación funcionales definidos.</p>
+    </div>
+  </section>
+
+  <!-- Sección 5: Bitácora de Lecciones Aprendidas -->
+  <section id="bitacora">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Bitácora de Lecciones Aprendidas</h2>
+    <p class="text-lg text-gray-700 mb-8">Esta bitácora registra los procesos documentales y lecciones aprendidas durante la refactorización y pruebas de calidad del proyecto.</p>
+
+    <div class="space-y-6">
+      <!-- Lección 1 -->
+      <div class="bitacora-card">
+        <h3 class="flex justify-between items-center">
+          <span>Lección 1: Configuración de Entorno (Backend)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 24/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Backend</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Configuración</span>
+        </div>
+        <p class="text-gray-700"><strong>Proceso:</strong> Migración de H2 a MySQL.</p>
+        <p class="text-gray-700"><strong>Hallazgo/Defecto:</strong> Error `Public Key Retrieval is not allowed` al conectar Spring Boot con MySQL 8.</p>
+        <p class="text-gray-700"><strong>Lección Aprendida:</strong> La configuración de los conectores (JDBC) es tan importante como el código. La solución (añadir `allowPublicKeyRetrieval=true` a la URL de conexión) fue un ajuste de configuración, no de lógica, y requirió investigación documental específica del driver de MySQL.</p>
+
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">Evidencia Gráfica (Placeholder)</p>
+          <img src="https://i.postimg.cc/qvKdjG9m/2.png"
+               alt="Evidencia Lección 1"
+               class="w-full rounded-md border border-gray-300 shadow-sm">
+        </div>
+      </div>
+
+      <!-- Entrada 2 -->
+      <div class="bitacora-card">
+        <h3 class="flex justify-between items-center">
+          <span>Lección 2: Sincronización de Capas (Full-Stack)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 24/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Full-Stack</span>
+          <span class="tag">Refactorización</span>
+          <span class="tag">DTOs</span>
+        </div>
+        <p class="text-gray-700"><strong>Proceso:</strong> Refactorización del módulo de Usuarios para aplicar la buena práctica de usar DTOs (Data Transfer Objects) y proteger la entidad.</p>
+        <p class="text-gray-700">**Hallazgo/Defecto:** Múltiples errores de compilación en `UsuarioController` del tipo `java: incompatible types: java.util.List<com.cedeunion.backend.model.Usuario> cannot be converted to java.util.List<com.cedeunion.backend.dto.UsuarioResponse>`. </p>
+        <p class="text-gray-700">**Lección Aprendida (Buena Práctica):** Los DTOs son el "contrato" entre frontend y backend. Refactorizar el `Controller` para usar DTOs exige refactorizar *inmediatamente* el `Service` para que realice el mapeo (traducción) entre la Entidad (`Usuario`) y los DTOs (`UsuarioRequest`/`UsuarioResponse`). La lógica de mapeo es responsabilidad del Servicio.</p>
+
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">Evidencia Gráfica (Placeholder)</p>
+          <img src="https://i.postimg.cc/hPfn7nMS/1.png"
+               alt="Evidencia Lección 2"
+               class="w-full rounded-md border border-gray-300 shadow-sm">
+        </div>
+      </div>
+
+      <!-- Entrada 3 -->
+      <div class="bitacora-card">
+        <h3 class="flex justify-between items-center">
+          <span>Lección 3: Contexto de Hooks (Frontend)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 25/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Frontend</span>
+          <span class="tag">React</span>
+          <span class="tag">React Router</span>
+        </div>
+        <p class="text-gray-700"><strong>Proceso:</strong> Implementación de la navegación en el `LoginForm` y `ClienteForm` usando el hook `useNavigate`.</p>
+        <p class="text-gray-700">**Hallazgo/Defecto:** Error crítico en runtime (la aplicación no renderizaba): `useNavigate() may be used only in the context of a <Router> component`.</p>
+        <p class="text-gray-700">**Lección Aprendida (Buena Práctica):** La calidad en React depende de la correcta composición de componentes. Hooks como `useNavigate` o `useParams` requieren un "Proveedor" (`<BrowserRouter>`) en un nivel superior del árbol de componentes. La solución fue asegurar que `App.js` envolviera todas las rutas en dicho proveedor.</p>
+
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">Evidencia Gráfica (Placeholder)</p>
+          <img src="https://i.postimg.cc/6pCCwDkk/3.png"
+               alt="Evidencia Lección 3"
+               class="w-full rounded-md border border-gray-300 shadow-sm">
+        </div>
+      </div>
+
+  <!-- Sección 6: Conclusiones -->
+  <section id="conclusiones">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Conclusiones del Informe de Calidad</h2>
+    <div class="bg-white p-6 rounded-lg shadow space-y-4 text-lg text-gray-700 leading-relaxed">
+      <p>La evaluación de calidad del "SistemaFacturacionPQRS1" confirma que el software cumple con los criterios de aprobación establecidos. La ejecución exitosa de los casos de prueba (100% de los CP críticos) demuestra que las funcionalidades refactorizadas (Autenticación, Gestión de Usuarios y Clientes) se comportan como se espera.</p>
+      <ul class="list-disc list-inside ml-4 space-y-2">
+        <li>La refactorización a DTOs y la inyección por constructor (verificada en la Checklist EV03) ha mejorado la mantenibilidad y seguridad del backend.</li>
+        <li>La implementación de un manejador de errores global (`GlobalExceptionHandler`) y excepciones personalizadas (`ResourceNotFoundException`) asegura que el backend falle de manera predecible y elegante (devolviendo JSON 404/400).</li>
+        <li>El frontend maneja correctamente los estados de carga, error y sesión (JWT), proveyendo una experiencia de usuario (UX) robusta.</li>
+        <li>La bitácora de lecciones aprendidas demuestra que la documentación de errores (ej. `incompatible types`, `Access denied`) es clave para acelerar la resolución de problemas futuros y mejorar la calidad del proceso personal (PSP).</li>
+      </ul>
+      <p class="font-semibold text-gray-800">Veredicto Final: Se aprueba la calidad del software para las funcionalidades evaluadas, recomendando continuar con el desarrollo de pruebas unitarias para alcanzar la métrica de cobertura (>80%).</p>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="text-center p-6 mt-10 bg-gray-200 text-gray-600 text-sm">
+  <p>Evidencia GA11-220501098-AA2-EV01 · sebastian sanchez ortiz · ADSO</p>
+  <p>Servicio Nacional de Aprendizaje - SENA</p>
+</footer>
+
+<!-- Script de JavaScript para Navegación Activa -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-100px 0px -50% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.getAttribute('id');
+        const navLink = document.querySelector(`.nav-link[href="#${id}"]`);
+
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+          });
+          if (navLink) {
+            navLink.classList.add('active');
+          }
+        } else {
+          if (navLink) {
+            navLink.classList.remove('active');
+          }
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  });
+</script>
+
+</body>
+</html>
